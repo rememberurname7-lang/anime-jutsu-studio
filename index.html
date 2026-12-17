@@ -1,130 +1,41 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anime Jutsu Studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070914"><title>Jutsu AR</title>
 <style>
-:root{color-scheme:dark;--bg:#080b18;--panel:#11182b;--line:#273553;--cyan:#48dfff;--purple:#9c75ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#202d57 0,#080b18 55%);color:#f4f7ff;font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}
-main{max-width:1100px;margin:auto;padding:24px 16px 44px}.top{text-align:center;margin-bottom:20px}.eyebrow{color:#8ea5d9;letter-spacing:.18em;font-size:12px;font-weight:700}.top h1{font-size:clamp(30px,6vw,54px);margin:8px 0;background:linear-gradient(90deg,#fff,#6ee7ff,#b69aff);background-clip:text;color:transparent}.top p{color:#aebbd7;margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:16px}.stage,.panel{background:#0d1426d9;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #0005}.stage-head{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;color:#bdc9e3}.live{color:#7fffc0}.screen{position:relative;aspect-ratio:4/3;background:radial-gradient(circle,#182342,#050812);overflow:hidden}.screen video,.screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.screen canvas{pointer-events:none}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#93a4c9;padding:20px}.placeholder strong{font-size:22px;color:white}.screen video{display:none}.controls{padding:14px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #3b4b70;background:#17223c;color:#fff;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#087ea5,#5845a8);border:0}.btn:disabled{opacity:.5;cursor:not-allowed}.panel{padding:16px}.panel h2{font-size:17px;margin:0 0 12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{min-height:76px;text-align:left;border:1px solid #2c3b5b;background:#121d34;border-radius:13px;color:#fff;padding:11px;cursor:pointer}.mode b{display:block;font-size:14px}.mode span{font-size:11px;color:#9fb0d0}.mode.active{border-color:#58dcff;background:#14324a;box-shadow:0 0 0 1px #58dcff55}.status{margin-top:15px;padding:12px;border-radius:12px;background:#0a1020;color:#b6c6e6;font-size:13px;line-height:1.5}.status strong{color:#fff}.tip{font-size:12px;color:#8fa0c2;line-height:1.55;margin:12px 2px}.meter{height:5px;background:#26324d;border-radius:5px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38d8ff,#a98bff);transition:width .1s}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{order:2}.screen{aspect-ratio:4/3}}
-</style>
-</head>
-<body>
-<main>
- <header class="top"><div class="eyebrow">CAMERA • HAND TRACKING • SOUND FX</div><h1>ANIME JUTSU STUDIO</h1><p>Apne haath se anime-style energy effects control karo.</p></header>
- <section class="layout">
-  <div class="stage">
-   <div class="stage-head"><span>◉ LIVE CAMERA STAGE</span><span id="liveState">CAMERA OFF</span></div>
-   <div class="screen" id="screen">
-    <video id="video" playsinline muted></video><canvas id="fx"></canvas>
-    <div class="placeholder" id="placeholder"><div><strong>Ready for Jutsu?</strong><br><br>Camera start karo, phir apna haath frame mein lao.</div></div>
-   </div>
-   <div class="controls">
-    <button class="btn primary" id="start">📷 Start Camera</button>
-    <button class="btn" id="sound">🔊 Enable Sound</button>
-    <button class="btn" id="stop" disabled>Stop</button>
-   </div>
-  </div>
-  <aside class="panel">
-   <h2>⚡ Choose your Jutsu</h2>
-   <div class="modes" id="modes">
-    <button class="mode active" data-mode="rasengan"><b>🔵 Rasengan</b><span>Spinning energy orb</span></button>
-    <button class="mode" data-mode="chidori"><b>⚡ Chidori</b><span>Blue lightning aura</span></button>
-    <button class="mode" data-mode="shuriken"><b>🌀 Rasenshuriken</b><span>Rotating energy rings</span></button>
-    <button class="mode" data-mode="susanoo"><b>👁 Susanoo</b><span>Giant guardian aura</span></button>
-    <button class="mode" data-mode="tail"><b>💥 Tail Bomb</b><span>Glowing energy burst</span></button>
-   </div>
-   <div class="status" id="status"><strong>Status:</strong> Camera start karne ke liye button dabao.<div class="meter"><i id="meter"></i></div></div>
-   <p class="tip">Tip: Apna haath camera se thoda door rakho aur roshni achhi rakho. Jutsu buttons se effect select hota hai; effect tumhare tracked haath ke saath move karega.</p>
-   <p class="tip">Privacy: Camera video isi browser mein process hota hai. Is demo mein video record ya upload nahi hota.</p>
-  </aside>
- </section>
-</main>
+:root{color-scheme:dark;--line:#354367;--muted:#a6b1d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29366d,#080b18 60%);color:#f5f7ff;font-family:system-ui,Arial,sans-serif}.app{max-width:1200px;margin:auto;padding:18px}.head{text-align:center;margin:12px 0 20px}.tag{font-size:10px;letter-spacing:.25em;color:#83a8ef}.head h1{font-size:clamp(30px,6vw,52px);margin:8px 0;background:linear-gradient(90deg,#fff,#6eeaff,#c1a0ff);background-clip:text;color:transparent}.head p{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:16px}.card{background:#10172bdc;border:1px solid #354367;border-radius:20px;overflow:hidden;box-shadow:0 20px 65px #0006}.bar{padding:14px;border-bottom:1px solid #354367;font-size:11px;letter-spacing:.12em;color:#bdc9e4;display:flex;justify-content:space-between}.live{color:#69ffbb}.view{position:relative;aspect-ratio:4/3;background:radial-gradient(circle,#1c2d56,#060916);overflow:hidden}.view video,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}video{display:none}canvas{pointer-events:none}.intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#aebde0}.intro b{display:block;color:white;font-size:22px;margin-bottom:8px}.actions{padding:13px;display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #52638f;background:#192440;color:white;padding:11px 14px;border-radius:12px;font-weight:700;font-size:12px}.primary{background:linear-gradient(110deg,#078eae,#6249c6);border:0}.btn:disabled{opacity:.4}.side{padding:16px}.side h2{font-size:15px;margin:0 0 12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode{min-height:76px;text-align:left;padding:10px;border-radius:13px;border:1px solid #354367;background:#151f38;color:white}.mode.active{border-color:#5de4ff;background:#17354d;box-shadow:0 0 18px #37cfff24}.mode span{display:block;font-size:20px}.mode b{font-size:12px}.mode small{display:block;color:#aab8d5;font-size:9px;margin-top:3px}.mode:last-child{grid-column:span 2}.status{margin-top:13px;padding:12px;background:#080e20;border:1px solid #354367;border-radius:12px;font-size:11px;color:#b8c6e4;line-height:1.6}.status strong{color:white}.meter{height:4px;background:#293451;border-radius:5px;margin-top:8px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#47e5ff,#b08cff)}.guide{margin-top:14px;font-size:10px;color:#aab8d5;line-height:1.9}.guide b{color:#e6ecff}.note{font-size:10px;color:#7f90b4;line-height:1.5;margin-top:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}.view{aspect-ratio:4/3}}
+</style></head>
+<body><main class="app">
+<header class="head"><div class="tag">CAMERA · HAND TRACKING · CINEMATIC VFX</div><h1>JUTSU AR</h1><p>Use hand gestures to awaken anime-style energy effects.</p></header>
+<div class="layout"><section class="card"><div class="bar"><span>◉ LIVE CAMERA STAGE</span><span id="live">CAMERA OFF</span></div><div class="view"><video id="video" playsinline muted></video><canvas id="fx"></canvas><div class="intro" id="intro"><div><b>Ready to awaken your chakra?</b>Start the camera and show your hand clearly.</div></div></div><div class="actions"><button class="btn primary" id="start">📷 Start Camera</button><button class="btn" id="sound">♫ Enable Sound</button><button class="btn" id="stop" disabled>Stop Camera</button></div></section>
+<aside class="card side"><h2>⚡ Choose your Jutsu</h2><div class="modes">
+<button class="mode active" data-mode="rasengan"><span>🔵</span><b>Rasengan</b><small>Closed fist</small></button>
+<button class="mode" data-mode="chidori"><span>⚡</span><b>Chidori</b><small>Index finger up</small></button>
+<button class="mode" data-mode="shuriken"><span>🌀</span><b>Rasenshuriken</b><small>Two fingers up</small></button>
+<button class="mode" data-mode="susanoo"><span>👁</span><b>Susanoo</b><small>Open palm</small></button>
+<button class="mode" data-mode="tail"><span>💥</span><b>Tailed Beast Bomb</b><small>Show both hands</small></button></div>
+<div class="status" id="status"><strong>Status:</strong> Start the camera to begin.<div class="meter"><i id="meter"></i></div></div>
+<div class="guide"><b>GESTURE GUIDE</b><br>✊ Closed fist → Rasengan<br>☝ Index finger → Chidori<br>✌ Two fingers → Rasenshuriken<br>🖐 Open palm → Susanoo<br>🙌 Both hands → Tailed Beast Bomb</div>
+<p class="note">Camera video is processed locally in your browser; this demo does not record or upload it. Sound is generated by the browser, so microphone permission is not needed. Fantasy VFX only.</p></aside></div></main>
 <script type="module">
-import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-
-const video=document.querySelector("#video"), canvas=document.querySelector("#fx"), ctx=canvas.getContext("2d");
-const startBtn=document.querySelector("#start"),stopBtn=document.querySelector("#stop"),soundBtn=document.querySelector("#sound");
-const placeholder=document.querySelector("#placeholder"),statusBox=document.querySelector("#status"),liveState=document.querySelector("#liveState"),meter=document.querySelector("#meter");
-let handTask=null,stream=null,running=false,lastTime=-1,mode="rasengan",audio=null,soundOn=false,particles=[],lastSound=0;
-const colors={rasengan:"#56cfff",chidori:"#83eaff",shuriken:"#72caff",susanoo:"#a88aff",tail:"#ff9d54"};
-function say(msg){statusBox.querySelector("strong").textContent="Status: ";statusBox.childNodes[1].textContent=msg}
-function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
-new ResizeObserver(resize).observe(canvas);
-function playTone(freq=220,duration=.18,type="sine",volume=.07){
- if(!soundOn||!audio)return;
- const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
- osc.type=type;osc.frequency.setValueAtTime(freq,now);osc.frequency.exponentialRampToValueAtTime(Math.max(45,freq*.55),now+duration);
- gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);
- osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+duration);
-}
-soundBtn.addEventListener("click",async()=>{
- try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();soundOn=true;soundBtn.textContent="🔊 Sound On";playTone(520,.22,"triangle");}
- catch(e){say("Is browser mein audio start nahi ho paya.");}
-});
-document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===b));mode=b.dataset.mode;particles=[];
- if(soundOn)playTone(({rasengan:260,chidori:620,shuriken:390,susanoo:150,tail:110})[mode],.22,"sawtooth",.045);
- say(b.querySelector("b").textContent+" selected. Haath ko camera mein lao.");
-}));
-async function start(){
- try{
-  say("Hand tracking model load ho raha hai...");
-  startBtn.disabled=true;
-  const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-  handTask=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:"GPU"},runningMode:"VIDEO",numHands:2});
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false});
-  video.srcObject=stream;await video.play();video.style.display="block";placeholder.style.display="none";
-  running=true;startBtn.disabled=true;stopBtn.disabled=false;liveState.textContent="● TRACKING";liveState.className="live";resize();say("Camera on. Haath ko frame mein lao.");loop();
- }catch(e){console.error(e);say("Camera/model start nahi hua. HTTPS use karo aur camera permission allow karo.");startBtn.disabled=false;}
-}
-function stop(){
- running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display="none";placeholder.style.display="grid";ctx.clearRect(0,0,canvas.width,canvas.height);
- startBtn.disabled=false;stopBtn.disabled=true;liveState.textContent="CAMERA OFF";liveState.className="";meter.style.width="0%";say("Camera band hai.");
-}
-startBtn.addEventListener("click",start);stopBtn.addEventListener("click",stop);
-function loop(){
- if(!running)return;
- if(video.readyState>=2&&video.currentTime!==lastTime){
-  lastTime=video.currentTime;
-  const result=handTask.detectForVideo(video,performance.now());
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(result.landmarks?.length){
-   const lm=result.landmarks[0],p=lm[9],x=(1-p.x)*w,y=p.y*h;
-   meter.style.width="100%";drawEffect(x,y,w,h,performance.now());
-   if(performance.now()-lastSound>650){playTone(({rasengan:250,chidori:660,shuriken:360,susanoo:130,tail:100})[mode],.16,mode==="chidori"?"sawtooth":"triangle",.035);lastSound=performance.now();}
-   say("Hand detected! "+mode.toUpperCase()+" effect active.");
-  }else{meter.style.width="0%";say("Haath camera ke saamne lao.");}
- }
- requestAnimationFrame(loop);
-}
-function glow(x,y,r,color,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor=color;ctx.shadowBlur=24;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore();}
-function drawEffect(x,y,w,h,t){
- const c=colors[mode],s=t/220;
- ctx.save();ctx.globalCompositeOperation="screen";
- if(mode==="rasengan"){
-  const r=34+Math.sin(s*2)*4;let g=ctx.createRadialGradient(x,y,2,x,y,r*1.6);g.addColorStop(0,"#fff");g.addColorStop(.2,c);g.addColorStop(1,"#168aff00");
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.6,0,7);ctx.fill();
-  for(let i=0;i<4;i++){ctx.strokeStyle=i%2?"#fff":c;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,r*(.7+i*.16),r*(.35+i*.12),s+i,0,Math.PI*2);ctx.stroke();}
- }else if(mode==="chidori"){
-  glow(x,y,28,c);for(let i=0;i<18;i++){let a=i*2.4+s*2,rr=18+Math.sin(s+i)*26;ctx.strokeStyle=i%2?"#fff":c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.35)*rr,y+Math.sin(a+.35)*rr);ctx.stroke();}
- }else if(mode==="shuriken"){
-  for(let j=0;j<3;j++){ctx.save();ctx.translate(x,y);ctx.rotate(s*(j%2?-.7:.7)+j);ctx.strokeStyle=j%2?"#fff":c;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?18:57;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.stroke();ctx.restore();}
-  glow(x,y,12,"#fff",.9);
- }else if(mode==="susanoo"){
-  const r=90+Math.sin(s)*5;ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y-45,r*.7,r,0,Math.PI,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y-25,r*.95,r*1.2,0,Math.PI,Math.PI*2);ctx.stroke();glow(x,y-90,23,"#d7c5ff",.8);
-  for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(x+(i?1:-1)*45,y-30);ctx.lineTo(x+(i?1:-1)*105,y+65);ctx.stroke();}
- }else{
-  const r=26+Math.abs(Math.sin(s))*55,g=ctx.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,c);g.addColorStop(1,"#ff6a2200");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();glow(x,y,r*.55,c,.8);
-  for(let i=0;i<12;i++){let a=i*Math.PI/6+s;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.5,y+Math.sin(a)*r*.5);ctx.lineTo(x+Math.cos(a)*r*1.35,y+Math.sin(a)*r*1.35);ctx.stroke();}
- }
- ctx.restore();
-}
+import{FilesetResolver,HandLandmarker}from"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const $=s=>document.querySelector(s),v=$("#video"),c=$("#fx"),ctx=c.getContext("2d");let tracker=null,stream=null,running=false,mode="rasengan",soundOn=false,audio=null,lastV=-1,lastPose="",poseCount=0,lastTone=0,raf=0;
+const names={rasengan:"Rasengan",chidori:"Chidori",shuriken:"Rasenshuriken",susanoo:"Susanoo",tail:"Tailed Beast Bomb"},colors={rasengan:"#52d5ff",chidori:"#a4efff",shuriken:"#68caff",susanoo:"#b18cff",tail:"#ff9e58"};
+function say(s){$("#status").querySelector("strong").textContent="Status: ";$("#status").childNodes[1].textContent=s}
+function size(){let r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}new ResizeObserver(size).observe(c);
+function tone(f=300,d=.18,type="sine",vol=.05){if(!soundOn||!audio)return;let t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(50,f*.52),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d)}
+$("#sound").onclick=async()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();await audio.resume();soundOn=true;$("#sound").textContent="♫ Sound Enabled";tone(520,.22,"triangle")}catch(e){say("Sound could not start in this browser.")}};
+function choose(m,manual=false){mode=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));if(manual){tone(300,.2,"sawtooth",.03);say(names[m]+" selected. Matching gesture will activate it.")}}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>choose(b.dataset.mode,true));
+$("#start").onclick=async()=>{try{$("#start").disabled=true;say("Loading hand tracking AI...");let vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");tracker=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:"GPU"},runningMode:"VIDEO",numHands:2});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false});v.srcObject=stream;await v.play();v.style.display="block";$("#intro").style.display="none";running=true;$("#stop").disabled=false;$("#live").textContent="● TRACKING";$("#live").className="live";size();say("Show one hand. Both hands activate Tailed Beast Bomb.");loop()}catch(e){console.error(e);say("Could not start. Allow camera permission and use HTTPS.");$("#start").disabled=false}};
+$("#stop").onclick=stop;function stop(){running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;v.style.display="none";$("#intro").style.display="grid";$("#start").disabled=false;$("#stop").disabled=true;$("#live").textContent="CAMERA OFF";$("#live").className="";ctx.clearRect(0,0,c.width,c.height);$("#meter").style.width="0";say("Camera stopped.")}
+function up(lm,tip,pip){return lm[tip].y<lm[pip].y-.015}function classify(lm){let a=[up(lm,8,6),up(lm,12,10),up(lm,16,14),up(lm,20,18)],n=a.filter(Boolean).length;if(n===0)return"rasengan";if(n===1&&a[0])return"chidori";if(n===2&&a[0]&&a[1])return"shuriken";if(n>=3)return"susanoo";return""}
+function loop(){if(!running)return;if(v.readyState>=2&&v.currentTime!==lastV){lastV=v.currentTime;let result=tracker.detectForVideo(v,performance.now()),hands=result.landmarks||[],w=c.clientWidth,h=c.clientHeight;ctx.clearRect(0,0,w,h);if(hands.length){let m=hands.length>1?"tail":classify(hands[0]);if(m){if(m===lastPose)poseCount++;else{lastPose=m;poseCount=1}if(poseCount>=3&&m!==mode)choose(m)}let pts=hands.map(l=>({x:(1-l[9].x)*w,y:l[9].y*h,l}));if(mode==="tail"&&pts.length>1)drawTail((pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2,performance.now());else draw(pts[0].x,pts[0].y,pts[0].l,w,performance.now());$("#meter").style.width="100%";if(performance.now()-lastTone>650){tone(({rasengan:240,chidori:700,shuriken:390,susanoo:145,tail:105})[mode],.16,mode==="chidori"?"sawtooth":"triangle",.025);lastTone=performance.now()}say("Hand detected · "+names[mode])}else{lastPose="";poseCount=0;$("#meter").style.width="0";say("Move your hand into the camera view.")}}raf=requestAnimationFrame(loop)}
+function ring(x,y,r,col,blur=24){ctx.save();ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=blur;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function draw(x,y,lm,w,t){let m=t/220,col=colors[mode];ctx.save();ctx.globalCompositeOperation="screen";
+if(mode==="rasengan"){let r=35+Math.sin(m*2)*4,g=ctx.createRadialGradient(x,y,1,x,y,r*1.7);g.addColorStop(0,"#fff");g.addColorStop(.25,col);g.addColorStop(1,"#168aff00");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.7,0,7);ctx.fill();for(let i=0;i<5;i++){ctx.strokeStyle=i%2?"#fff":col;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y,r*(.55+i*.13),r*(.34+i*.1),m*(i%2?1:-1)+i,0,7);ctx.stroke()}ring(x,y,13,"#fff",30)}
+if(mode==="chidori"){x=(1-lm[8].x)*w;y=lm[8].y*c.clientHeight;ring(x,y,19,col,35);for(let i=0;i<26;i++){let a=i*2.399+m*1.8,r=20+Math.sin(m+i)*38;ctx.strokeStyle=i%3?"#72dfff":"#fff";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*6,y+Math.sin(a)*6);ctx.lineTo(x+Math.cos(a+.35)*r,y+Math.sin(a+.35)*r);ctx.stroke()}}
+if(mode==="shuriken"){for(let j=0;j<3;j++){ctx.save();ctx.translate(x,y);ctx.rotate(m*(j%2?-.8:.8)+j);ctx.strokeStyle=j%2?"#fff":col;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?18:58;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.stroke();ctx.restore()}ring(x,y,12,"#fff",30)}
+if(mode==="susanoo"){let r=90+Math.sin(m)*5;ctx.strokeStyle=col;ctx.lineWidth=5;ctx.shadowColor=col;ctx.shadowBlur=26;ctx.beginPath();ctx.ellipse(x,y-50,r*.72,r,0,Math.PI,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(x,y-25,r*.95,r*1.2,0,Math.PI,Math.PI*2);ctx.stroke();ring(x,y-95,23,"#e0d4ff",35);for(let side of[-1,1]){ctx.beginPath();ctx.moveTo(x+side*43,y-35);ctx.lineTo(x+side*105,y+65);ctx.stroke()}}
+if(mode==="tail")drawTail(x,y,t);ctx.restore()}
+function drawTail(x,y,t){let s=t/200,r=45+Math.sin(s)*10,col=colors.tail,g=ctx.createRadialGradient(x,y,2,x,y,r*1.8);g.addColorStop(0,"#fff");g.addColorStop(.25,"#ffd9a0");g.addColorStop(.55,col);g.addColorStop(1,"#ff6b2200");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.8,0,7);ctx.fill();ring(x,y,r,col,36);for(let i=0;i<16;i++){let a=i*Math.PI/8+s*.6;ctx.strokeStyle=i%2?"#ffd9a0":col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7);ctx.lineTo(x+Math.cos(a)*r*1.8,y+Math.sin(a)*r*1.8);ctx.stroke()}}
 window.addEventListener("beforeunload",stop);
-</script>
-</body>
-</html>
+</script></body></html>
